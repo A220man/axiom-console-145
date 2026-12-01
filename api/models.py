@@ -69,7 +69,7 @@ class KeyInfo(BaseModel):
     added_at: datetime = Field(default_factory=datetime.now, description="When key was added")
     last_used: Optional[datetime] = Field(None, description="Last usage timestamp")
     usage_count: int = Field(default=0, description="Number of times key has been used")
-    status: str = Field(default="unknown", description="Status (healthy, issues, disabled)")
+    status: str = Field(default="healthy", description="Status (healthy, issues, disabled)")
     priority: int = Field(default=1, description="Priority level for load balancing")
     quota_remaining: Optional[int] = Field(None, description="Remaining quota")
     quota_limit: Optional[int] = Field(None, description="Quota limit")
