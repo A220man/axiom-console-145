@@ -30,6 +30,29 @@ async def get_keys(
     
     return keys
 
+@router.get("/stats", response_model=dict)
+async def get_keys_stats():
+    """Get statistics about API keys in the database."""
+    
+    keys = list(keys_db.values())
+    
+    total = len(keys)
+    by_status = {"healthy": 0, "issues": 0, "disabled": 0}
+    by_active = {"active": 0, "inactive": 0}
+    by_provider: Dict[str, int] = {}
+    
+    for k in keys:
+        by_status[k.status] = by_status.get(k.status, 0) + 1
+        by_active["active" if k.is_active else "inactive"] = by_active.get("active" if k.is_active else "inactive", 0) + 1
+        by_provider[k.provider] = by_provider.get(k.provider, 0) + 1
+    
+    return {
+        "total_keys": total,
+        "by_status": by_status,
+        "by_active": by_active,
+        "by_provider": by_provider
+    }
+
 @router.get("/{key_id}", response_model=KeyInfo)
 async def get_key(key_id: str):
     """Get a specific API key by ID."""
