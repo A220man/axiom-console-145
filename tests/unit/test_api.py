@@ -241,3 +241,50 @@ class TestAPI:
         assert len(healthy_keys) == 2
         for key in healthy_keys:
             assert key["status"] == "healthy"
+
+    
+    def test_keys_stats(self, client):
+        """Test keys statistics endpoint."""
+        # Test with empty keys db
+        response = client.get("/v1/keys/stats")
+        assert response.status_code == 200
+        data = response.json()
+        assert data["total_keys"] == 0
+        assert data["by_status"] == {"healthy": 0, "issues": 0, "disabled": 0}
+        assert data["by_active"] == {"active": 0, "inactive": 0}
+        assert data["by_provider"] == {}
+        
+        # Create 4 keys with different statuses
+        key_data_list = [
+            {"provider": "openai", "key": "key-openai-1", "key_type": "bearer", "status": "healthy"},
+            {"provider": "anthropic", "key": "key-anthropic-1", "key_type": "api_key", "status": "issues"},
+            {"provider": "openai", "key": "key-openai-2", "key_type": "bearer", "status": "disabled"},
+            {"provider": "google", "key": "key-google-1", "key_type": "api_key", "status": "healthy"},
+        ]
+        
+        created_ids = []
+        for key_data in key_data_list:
+            response = client.post("/v1/keys", json=key_data)
+            assert response.status_code == 200
+            created_ids.append(response.json()["id"])
+        
+        # Update the last key (google) to is_active=False
+        update_response = client.put(f"/v1/keys/{created_ids[3]}", json={"is_active": False})
+        assert update_response.status_code == 200
+        
+        # Test stats after adding keys
+        response = client.get("/v1/keys/stats")
+        assert response.status_code == 200
+        data = response.json()
+        assert data["total_keys"] == 4
+        assert data["by_status"]["healthy"] == 2
+        assert data["by_status"]["issues"] == 1
+        assert data["by_status"]["disabled"] == 1
+        assert data["by_active"]["active"] == 3
+        assert data["by_active"]["inactive"] == 1
+        assert "openai" in data["by_provider"]
+        assert "anthropic" in data["by_provider"]
+        assert "google" in data["by_provider"]
+        assert data["by_provider"]["openai"] == 2
+        assert data["by_provider"]["anthropic"] == 1
+        assert data["by_provider"]["google"] == 1
