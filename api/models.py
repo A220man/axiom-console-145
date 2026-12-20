@@ -73,6 +73,7 @@ class KeyInfo(BaseModel):
     priority: int = Field(default=1, description="Priority level for load balancing")
     quota_remaining: Optional[int] = Field(None, description="Remaining quota")
     quota_limit: Optional[int] = Field(None, description="Quota limit")
+    tags: Optional[List[str]] = Field(default=None, description="Key tags for organization")
     
     class Config:
         json_schema_extra = {
