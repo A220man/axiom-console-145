@@ -77,7 +77,8 @@ async def create_key(key_request: CreateKeyRequest):
         status=key_request.status,
         priority=key_request.priority,
         quota_remaining=key_request.quota_limit,
-        quota_limit=key_request.quota_limit
+        quota_limit=key_request.quota_limit,
+        tags=key_request.tags
     )
     
     keys_db[key_id] = key_info
@@ -99,6 +100,8 @@ async def update_key(key_id: str, key_request: UpdateKeyRequest):
         key_info.priority = key_request.priority
     if key_request.status is not None:
         key_info.status = key_request.status
+    if key_request.tags is not None:
+        key_info.tags = key_request.tags
     
     if key_request.quota_limit is not None:
         key_info.quota_limit = key_request.quota_limit

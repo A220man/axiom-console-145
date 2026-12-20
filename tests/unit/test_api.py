@@ -114,6 +114,70 @@ class TestAPI:
         assert data["status"] == "healthy"
         assert "id" in data
         assert "added_at" in data
+
+    def test_create_key_with_tags(self, client):
+        """Test creating a new API key with tags."""
+        key_data = {
+            "provider": "test-provider",
+            "key": "test-key-with-tags",
+            "key_type": "bearer",
+            "tags": ["production", "primary"]
+        }
+
+        response = client.post("/v1/keys", json=key_data)
+
+        assert response.status_code == 200
+        data = response.json()
+        assert data["provider"] == key_data["provider"]
+        assert data["key_type"] == key_data["key_type"]
+        assert data["status"] == "healthy"
+        assert data["tags"] == key_data["tags"]
+        assert "id" in data
+        assert "added_at" in data
+
+    def test_update_key_with_tags(self, client):
+        """Test updating an API key with tags."""
+        # First create a key
+        key_data = {
+            "provider": "test-provider",
+            "key": "test-key-update-tags",
+            "key_type": "bearer"
+        }
+
+        create_response = client.post("/v1/keys", json=key_data)
+        assert create_response.status_code == 200
+        created_key = create_response.json()
+        key_id = created_key["id"]
+
+        # Update the key with tags
+        update_data = {
+            "tags": ["staging", "secondary"]
+        }
+
+        update_response = client.put(f"/v1/keys/{key_id}", json=update_data)
+        assert update_response.status_code == 200
+        data = update_response.json()
+        assert data["id"] == key_id
+        assert data["tags"] == ["staging", "secondary"]
+
+    def test_create_key_without_tags(self, client):
+        """Test creating a new API key without tags (defaults to None)."""
+        key_data = {
+            "provider": "test-provider",
+            "key": "test-key-no-tags",
+            "key_type": "bearer"
+        }
+
+        response = client.post("/v1/keys", json=key_data)
+
+        assert response.status_code == 200
+        data = response.json()
+        assert data["provider"] == key_data["provider"]
+        assert data["key_type"] == key_data["key_type"]
+        assert data["tags"] is None
+        assert "id" in data
+        assert "added_at" in data
+
     
     def test_get_specific_key(self, client):
         """Test getting a specific key after creation."""
