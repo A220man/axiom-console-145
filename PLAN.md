@@ -15,7 +15,7 @@ Status: done
 Acceptance:
 - Run checks, fix failures, and implement the next planned feature
 
-Implementation: `Fixed syntax error in api/models.py: unescaped quotes in CreateKeyRequest.status field`, `Added reset_keys_db autouse fixture in tests/unit/test_api.py`
+Implementation: `Fixed missing tags field in api/models.py: UpdateKeyRequest now accepts tags`, `Added reset_keys_db autouse fixture in tests/unit/test_api.py`
 
-Tests: `All 11 unit tests passing (previously test_key_filtering failed due to keys_db persistence)`
+Tests: `All 15 unit tests passing (previously test_update_key_with_tags failed due to missing tags field)`
 

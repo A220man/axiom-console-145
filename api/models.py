@@ -183,6 +183,7 @@ class UpdateKeyRequest(BaseModel):
     priority: Optional[int] = Field(None, description="Priority level")
     quota_limit: Optional[int] = Field(None, description="New quota limit")
     status: Optional[Literal["healthy", "issues", "disabled"]] = Field(None, description="Status (healthy, issues, disabled)")
+    tags: Optional[List[str]] = Field(None, description="Tags for the key")
     
     class Config:
         json_schema_extra = {
