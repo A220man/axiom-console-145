@@ -190,6 +190,7 @@ class UpdateKeyRequest(BaseModel):
             "example": {
                 "is_active": True,
                 "priority": 2,
-                "status": "healthy"
+                "status": "healthy",
+                "tags": ["production", "primary"]
             }
         }
