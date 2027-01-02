@@ -1,6 +1,13 @@
 # Changelog
 
+## 1.9.0 — work-in-progress checkpoint
+
+Partial code published for continued development. Known issues: STATUS.md.
+
 ## 1.8.0 — work-in-progress checkpoint
+
+- Updated UpdateKeyRequest example in api/models.py to include tags field for consistency with CreateKeyRequest
+- All 15 unit tests passing
 
 Partial code published for continued development. Known issues: STATUS.md.
 
@@ -37,4 +44,3 @@ Partial code published for continued development. Known issues: STATUS.md.
 ## 1.0.0 — work-in-progress checkpoint
 
 Partial code published for continued development. Known issues: STATUS.md.
-
